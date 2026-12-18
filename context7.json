@@ -1,0 +1,8 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Joke Avatar",
+  "description": "PHP avatar generator for the Joke framework (joke-php/avatar). Creates square PNG avatars from nicknames with configurable color themes.",
+  "folders": [
+    "docs"
+  ]
+}
