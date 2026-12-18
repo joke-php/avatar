@@ -6,7 +6,7 @@
     "version": "1.3.5",
     "require": {
         "php": "^8.5",
-        "voral/joke": "^2.0",
+        "voral/joke": "^2.2",
         "ext-gd": "*"
     },
     "autoload": {
