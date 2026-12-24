@@ -70,7 +70,7 @@ class AvatarGenerator
         $cacheFile = $this->fs->at($this->cachePath, $cacheKey . '.png');
 
         if (file_exists($cacheFile)) {
-            return $cacheFile;
+            //            return $cacheFile;
         }
 
         $themeData = $this->config->getTheme($themeName);
@@ -315,7 +315,7 @@ class AvatarGenerator
         $text = mb_strtoupper(mb_substr($nickname, 0, 2));
         $color = $this->allocateColor($image, $theme->getTextColor());
 
-        $fontSize = (int) ($size * 0.4);
+        $fontSize = $this->config->fontSize;
         $fontFile = $this->findFont();
 
         if (null !== $fontFile) {
@@ -426,17 +426,8 @@ class AvatarGenerator
      */
     private function findFont(): ?string
     {
-        $fontCandidates = [
-            '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
-            '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
-            '/usr/share/fonts/TTF/DejaVuSans-Bold.ttf',
-            '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
-            '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf',
-            '/usr/share/fonts/truetype/ubuntu/Ubuntu-Bold.ttf',
-            '/usr/share/fonts/truetype/ubuntu/Ubuntu-Regular.ttf',
-        ];
-
-        foreach ($fontCandidates as $font) {
+        foreach ($this->config->fontFiles as $font) {
+            $font = $this->fs->isAbsolute($font) ? $font : $this->fs->atBase($font);
             if (file_exists($font)) {
                 return $font;
             }

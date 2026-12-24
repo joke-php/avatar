@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Vasoft\JokeAvatar\Controller;
 
-use Vasoft\Joke\Http\Cookies\CookieConfig;
 use Vasoft\Joke\Http\Response\JsonResponse;
 use Vasoft\Joke\Http\Response\ResponseBuilder;
 
@@ -18,8 +17,7 @@ class HealthController
 {
     public function __construct(
         private readonly ResponseBuilder $responseBuilder,
-    ) {
-    }
+    ) {}
 
     /**
      * Обрабатывает GET /health запрос.

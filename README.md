@@ -1,6 +1,7 @@
 # Joke Avatar
 
-Библиотека для генерации квадратных PNG-аватаров на основе никнейма для PHP-фреймворка [Joke](https://github.com/joke-php/joke).
+Библиотека для генерации квадратных PNG-аватаров на основе никнейма для
+PHP-фреймворка [Joke](https://github.com/joke-php/joke).
 
 ## Возможности
 
@@ -46,7 +47,7 @@ use Vasoft\JokeAvatar\AvatarConfig;
 
 return [
     AvatarConfig::class => static function () use ($env): AvatarConfig {
-        return (new AvatarConfig())
+        return new AvatarConfig()
             ->setSize(200)
             ->setThemes([
                 'default' => [
@@ -116,15 +117,15 @@ docker/
 
 Каждая тема содержит:
 
-| Параметр              | Описание                              |
-|-----------------------|---------------------------------------|
+| Параметр              | Описание                                 |
+|-----------------------|------------------------------------------|
 | `background_colors`   | Массив цветов фона (выбирается случайно) |
-| `text_color`          | Цвет текста                           |
-| `decorative_colors`   | Массив цветов декоративных квадратов  |
-| `decorative_min`      | Минимальное количество квадратов      |
-| `decorative_max`      | Максимальное количество квадратов     |
-| `decorative_size_min` | Минимальный размер квадрата (px)      |
-| `decorative_size_max` | Максимальный размер квадрата (px)     |
+| `text_color`          | Цвет текста                              |
+| `decorative_colors`   | Массив цветов декоративных квадратов     |
+| `decorative_min`      | Минимальное количество квадратов         |
+| `decorative_max`      | Максимальное количество квадратов        |
+| `decorative_size_min` | Минимальный размер квадрата (px)         |
+| `decorative_size_max` | Максимальный размер квадрата (px)        |
 
 ## Кэширование
 
@@ -154,7 +155,8 @@ docker compose -f docker/docker-compose.yml up -d
 
 После запуска сервис доступен на `http://localhost:8000`.
 
-> **Важно:** При использовании флага `-f` Docker Compose **не подхватывает** `docker-compose.override.yml` автоматически.
+> **Важно:** При использовании флага `-f` Docker Compose **не подхватывает** `docker-compose.override.yml`
+> автоматически.
 > Если вы создали override-файл, указывайте его явно через дополнительный флаг `-f`:
 > ```bash
 > docker compose -f docker/docker-compose.yml -f docker-compose.override.yml up -d
@@ -191,6 +193,7 @@ services:
 ```
 
 Запуск с override-файлом:
+
 ```bash
 docker compose -f docker/docker-compose.yml -f docker-compose.override.yml up -d
 ```
@@ -273,14 +276,16 @@ docker compose -f docker/docker-compose.yml up
 
 ## Генерация кода
 
-Весь исходный код данного модуля полностью создан AI-агентом **SourceCraft Code Assistant** (на базе Claude 3.5 Sonnet) в рамках проекта [Joke](https://github.com/joke-php/joke).
+Весь исходный код данного модуля полностью создан AI-агентом **SourceCraft Code Assistant** (на базе Claude 3.5 Sonnet)
+в рамках проекта [Joke](https://github.com/joke-php/joke).
 
 - **Архитектура и планирование**: AI-агент в режиме Architect
 - **Реализация**: AI-агент в режиме Code
 - **Отладка и тестирование**: AI-агент в режиме Debug
 - **Оркестрация сложных задач**: AI-агент в режиме Orchestrator
 
-Генерация выполнялась в среде разработки VS Code с использованием Roo Code (расширение для AI-ассистированной разработки). Человек выступал в роли ревьюера и постановщика задач.
+Генерация выполнялась в среде разработки VS Code с использованием Roo Code (расширение для AI-ассистированной
+разработки). Человек выступал в роли ревьюера и постановщика задач.
 
 ## Лицензия
 

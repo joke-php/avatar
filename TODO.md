@@ -47,4 +47,3 @@
 - пишешь README.md на русском
 - пишешь README.md на русском
 - создаешь файл .gitattributes
-

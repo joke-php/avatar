@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Vasoft\JokeAvatar;
 
 use Vasoft\Joke\Config\AbstractConfig;
+use Vasoft\Joke\Config\Exceptions\ConfigException;
 
 /**
  * Конфигурация модуля генерации аватаров.
@@ -20,6 +21,26 @@ class AvatarConfig extends AbstractConfig
      * Размер аватара в пикселях (ширина и высота квадрата).
      */
     private int $size = 200;
+    /**
+     * Размера шрифта.
+     */
+    public private(set) int $fontSize = 90;
+    /**
+     * Массив шрифтов.
+     *
+     * Выбирается первый существующий в системе
+     *
+     * @var list<non-empty-string>
+     */
+    public private(set) array $fontFiles = [
+        '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
+        '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+        '/usr/share/fonts/TTF/DejaVuSans-Bold.ttf',
+        '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
+        '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf',
+        '/usr/share/fonts/truetype/ubuntu/Ubuntu-Bold.ttf',
+        '/usr/share/fonts/truetype/ubuntu/Ubuntu-Regular.ttf',
+    ];
 
     /**
      * Массив тем оформления.
@@ -80,11 +101,44 @@ class AvatarConfig extends AbstractConfig
      * @param int $size Размер в пикселях (от 50 до 1000)
      *
      * @return $this
+     *
+     * @throws ConfigException Если конфиг заморожен
      */
     public function setSize(int $size): self
     {
         $this->guard();
         $this->size = max(50, min(1000, $size));
+
+        return $this;
+    }
+
+    /**
+     * Задает массив возможных шрифтов.
+     *
+     * В конец массива так же добавляются варианты шрифтов по умолчанию. Каждый элемент - путь к файлу шрифта либо
+     * абсолютный, либо относительно корня проекта. В случае относительного пути - выход за пределы проекта не разрешен.
+     *
+     * @param list<non-empty-string> $fontFiles
+     *
+     * @throws ConfigException Если конфиг заморожен
+     */
+    public function setFontFiles(array $fontFiles): static
+    {
+        $this->guard();
+        $this->fontFiles = [...$fontFiles, ...$this->fontFiles];
+
+        return $this;
+    }
+
+    /**
+     * Задает размер шрифта.
+     *
+     * @throws ConfigException Если конфиг заморожен
+     */
+    public function setFontSize(int $fontSize): static
+    {
+        $this->guard();
+        $this->fontSize = $fontSize;
 
         return $this;
     }

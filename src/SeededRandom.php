@@ -37,7 +37,7 @@ final class SeededRandom
         // Исходное 64-битное число из хеша может быть больше m,
         // что ломает математику Schrage's method и вызывает overflow.
         $m = 2147483647;
-        $this->state = $this->state % $m;
+        $this->state %= $m;
         // Убеждаемся, что состояние не нулевое (xorshift не работает с 0)
         if (0 === $this->state) {
             $this->state = 0x4A6F6B6541766174; // "JokeAvat" в hex
